@@ -20,7 +20,8 @@ export type UseCaseVisual =
   | "desktopBuddy"
   | "examRoom"
   | "practiceEngagement"
-  | "precisionEngagement";
+  | "precisionEngagement"
+  | "playOrderToken";
 
 export type UseCaseSection = {
   title: string;
@@ -33,7 +34,11 @@ export type UseCaseDetail = {
   headline: string;
   summary: string;
   snapshot: { label: string; value: string }[];
-  imagePlaceholders?: { title: string; type: "UX flow" | "Wireframe" | "Diagram" | "PRD" }[];
+  imagePlaceholders?: {
+    title: string;
+    type: "UX flow" | "Wireframe" | "Diagram" | "PRD" | "Product render" | "Lifestyle image" | "Campaign artifact";
+    src?: string;
+  }[];
   visualImage?: {
     src: string;
     alt: string;

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Footer } from "../../../components/Footer";
 import { Header } from "../../../components/Header";
 import { UseCaseVisual } from "../../../components/UseCaseVisual";
+import AssetsGallery from "../../../components/AssetsGallery";
 import { profile } from "../../../content/profile";
 
 type Props = {
@@ -114,80 +115,11 @@ export default async function UseCasePage({ params }: Props) {
             ))}
           </div>
 
-          <section className="mt-10 rounded-[1.5rem] border border-ink/10 bg-white/70 p-6 dark:border-white/10 dark:bg-white/10">
-            <h2 className="text-2xl font-black text-ink dark:text-white">Assets & Visuals</h2>
-            <p className="mt-3 text-ink/70 dark:text-white/70">
-              {useCase.detail.visualImage 
-                ? "Key diagrams, documents, and reference materials."
-                : "Temporary in-body visuals for UX examples and workflow diagrams."}
-            </p>
-            <div className="mt-6 grid gap-4 md:grid-cols-3">
-              {useCase.detail.imagePlaceholders?.map((image, index) => {
-                const productLink = useCase.detail.productLinks?.[index];
-                const getAssetIcon = (href?: string, type?: string) => {
-                  // Prefer explicit types (Slide Deck, Diagram, PRD, UX flow)
-                  if (type === "Slide Deck") return "📽️";
-
-                  if (href) {
-                    if (href.includes(".mermaid") || href.includes("/diagrams/")) return "📊";
-                    if (href.includes(".ppt") || href.includes(".pptx")) return "📽️";
-                    if (href.includes(".pdf")) return "📋";
-                    if (href.includes(".png") || href.includes(".jpg")) return "🖼️";
-                  } else {
-                    if (type === "Diagram") return "📊";
-                    if (type === "PRD") return "📋";
-                    if (type === "UX flow") return "🎞️";
-                  }
-
-                  return "📄";
-                };
-                
-                return (
-                  <figure
-                    className="rounded-2xl border border-ink/10 bg-gradient-to-br from-accent/15 to-copper/10 p-4 dark:border-white/10 dark:from-cyan-200/15 dark:to-orange-200/10"
-                    key={image.title}
-                  >
-                    {productLink ? (
-                      <a
-                        href={productLink.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group block"
-                      >
-                        <div className="flex aspect-[4/3] flex-col items-center justify-center rounded-xl border border-solid border-ink/15 bg-white/80 transition hover:bg-accent/10 dark:border-white/20 dark:bg-white/10 dark:hover:bg-accent/20">
-                          <span className="text-5xl">{getAssetIcon(productLink.href, image.type)}</span>
-                          <span className="mt-2 text-xs font-bold uppercase tracking-wide text-ink/70 dark:text-white/70">
-                            {image.type}
-                          </span>
-                        </div>
-                      </a>
-                    ) : (
-                      <div className="flex aspect-[4/3] flex-col items-center justify-center rounded-xl border border-solid border-ink/15 bg-white/80 dark:border-white/20 dark:bg-white/10">
-                        <span className="text-5xl">{getAssetIcon(undefined, image.type)}</span>
-                        <span className="mt-2 text-xs font-bold uppercase tracking-wide text-ink/70 dark:text-white/70">
-                          {image.type}
-                        </span>
-                      </div>
-                    )}
-                    <figcaption className="mt-3 text-sm font-semibold text-ink/80 dark:text-white/80">
-                      {productLink ? (
-                        <a
-                          href={productLink.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-accent transition hover:text-copper"
-                        >
-                          {image.title}
-                        </a>
-                      ) : (
-                        image.title
-                      )}
-                    </figcaption>
-                  </figure>
-                );
-              })}
-            </div>
-          </section>
+          <AssetsGallery
+            imagePlaceholders={useCase.detail.imagePlaceholders}
+            productLinks={useCase.detail.productLinks}
+            visualImage={useCase.detail.visualImage}
+          />
 
           {useCase.detail.productLinks?.length && useCase.slug !== "tabletop-game-library-manager" ? (
             <section className="mt-6 rounded-[1.5rem] border border-ink/10 bg-white/70 p-6 dark:border-white/10 dark:bg-white/10">

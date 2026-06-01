@@ -19,13 +19,21 @@ function getInitialTheme(): Theme {
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(() => getInitialTheme());
+  const [theme, setTheme] = useState<Theme>("light");
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    const initial = getInitialTheme();
+    setTheme(initial);
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
     document.documentElement.classList.toggle("dark", theme === "dark");
     document.documentElement.dataset.theme = theme;
     window.localStorage.setItem(themeStorageKey, theme);
-  }, [theme]);
+  }, [theme, mounted]);
 
   const isDark = theme === "dark";
 
@@ -33,11 +41,11 @@ export function ThemeToggle() {
     <button
       type="button"
       aria-label="Toggle dark mode"
-      aria-pressed={isDark}
+      aria-pressed={mounted ? isDark : false}
       className="rounded-full border border-ink/15 bg-white/75 px-3 py-2 text-sm font-semibold text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-accent focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 dark:border-white/15 dark:bg-white/10 dark:text-white dark:focus:ring-offset-ink"
       onClick={() => setTheme(isDark ? "light" : "dark")}
     >
-      {isDark ? "Light" : "Dark"}
+      {mounted ? (isDark ? "Light" : "Dark") : "Theme"}
     </button>
   );
 }
