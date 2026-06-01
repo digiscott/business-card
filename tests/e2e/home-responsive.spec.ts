@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { useCases } from "../../content/useCases";
 
 const requiredLinks = [
   { name: "View LinkedIn", href: "https://www.linkedin.com/in/scott-whitlock-a73953a/" },
@@ -21,17 +22,18 @@ test.describe("home page responsive UI", () => {
     await expect(page.getByRole("heading", { name: "How Scott Works in Practice" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Choose the Best Next Step" })).toBeVisible();
 
-    await expect(page.getByRole("heading", { name: "Tabletop Game Library Manager" })).toBeVisible();
-    await expect(page.getByAltText("Tabletop Game Library Manager splash screen with board game collection artwork")).toHaveAttribute(
-      "src",
-      "/images/tabletop-splash.png",
-    );
-    await expect(page.getByRole("heading", { name: "Desktop Buddy" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Exam Room Education" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "View use case" }).first()).toHaveAttribute(
-      "href",
-      "/use-cases/portfolio-site-ai-career-advocate",
-    );
+    // Verify all use cases listed in the content/useCases index are visible on the home page
+    for (const uc of useCases) {
+      await expect(page.getByRole("heading", { name: uc.title })).toBeVisible();
+      if (uc.cardImage) {
+        await expect(page.getByAltText(uc.cardImage.alt)).toHaveAttribute("src", uc.cardImage.src);
+      }
+    }
+
+    // The first "View use case" link should point to the first use case's href
+    const firstHref = await page.getByRole("link", { name: "View use case" }).first().getAttribute("href");
+    const normalize = (s?: string) => (s ? s.replace(/\/+$/, "") : s);
+    expect(normalize(firstHref)).toBe(normalize(useCases[0].href));
     await expect(page.getByRole("heading", { name: "Start a direct conversation with Scott." })).toBeVisible();
 
     for (const link of requiredLinks) {
