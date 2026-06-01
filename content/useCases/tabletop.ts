@@ -38,7 +38,7 @@ export const tabletopUseCase: UseCase = {
     productLinks: [
       { label: "System Diagram", href: "/diagrams/tabletop-game-library" },
       { label: "PRD", href: "/images/tabletop_collection_manager_prd.pdf" },
-      { label: "Elevator Pitch", href: "/documents/tabletop-elevator-pitch.pdf" },
+      { label: "Elevator Pitch", href: "https://docs.google.com/presentation/d/e/2PACX-1vSjLr5S2fZfr1-_6N1KERRvfQKsQzks5c4klSM0aNpbMuDUXTuldQVr7c4tA_2lk9HAqQ7NAT1bxe2u/pub?start=false&loop=false&delayms=3000" },
     ],
     sections: [
       {
