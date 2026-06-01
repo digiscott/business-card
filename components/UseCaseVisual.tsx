@@ -46,6 +46,11 @@ const visualThemes: Record<UseCaseVisualName, { label: string; accent: string; n
     accent: "bg-accent",
     nodes: ["Data", "Content", "Channel"],
   },
+  playOrderToken: {
+    label: "Play Order Token",
+    accent: "bg-accent",
+    nodes: ["Direction", "Flip", "Visibility"],
+  },
 };
 
 export function UseCaseVisual({ visual, title, visualImage }: Props) {

@@ -30,11 +30,6 @@ export const examRoomUseCase: UseCase = {
       { label: "Users", value: "Patients, providers, clinical and content teams" },
       { label: "Contribution", value: "Requirements, workflows, internal tooling, cross-functional delivery" },
     ],
-    imagePlaceholders: [
-      { title: "Primary UX flow", type: "UX flow" },
-      { title: "Interaction wireframe", type: "Wireframe" },
-      { title: "System relationship diagram", type: "Diagram" },
-    ],
     productLinks: [
       {
         label: "PatientPoint Exam Room",

@@ -30,11 +30,6 @@ export const practiceEngagementUseCase: UseCase = {
       { label: "Users", value: "Practice staff, operations teams, content teams" },
       { label: "Contribution", value: "Requirements, workflow clarity, stakeholder communication" },
     ],
-    imagePlaceholders: [
-      { title: "Primary UX flow", type: "UX flow" },
-      { title: "Interaction wireframe", type: "Wireframe" },
-      { title: "System relationship diagram", type: "Diagram" },
-    ],
     productLinks: [
       {
         label: "PatientPoint Practice Engagement",

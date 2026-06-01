@@ -30,11 +30,6 @@ export const precisionEngagementUseCase: UseCase = {
       { label: "Core question", value: "How can relevant healthcare messages reach the right patient, in the right context, through trusted care channels?" },
       { label: "Contribution", value: "Content system thinking, workflow mapping, stakeholder alignment, and implementation support" },
     ],
-    imagePlaceholders: [
-      { title: "Engagement journey", type: "UX flow" },
-      { title: "Targeting and content workflow", type: "Diagram" },
-      { title: "Platform relationship diagram", type: "Diagram" },
-    ],
     productLinks: [
       {
         label: "PatientPoint Precision",
