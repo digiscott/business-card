@@ -5,7 +5,7 @@ const requiredLinks = [
   { name: "View LinkedIn", href: "https://www.linkedin.com/in/scott-whitlock-a73953a/" },
   { name: "GitHub", href: "https://github.com/digiscott" },
   { name: "Site Repo", href: "https://github.com/digiscott/business-card" },
-  { name: "Download Resume", href: "/resume/Scott_Whitlock_Resume_Updated.pdf" },
+  { name: "Download Resume", href: "/resume/Scott_Whitlock_Resume_06-2026.pdf" },
   {
     name: "Career Advocate",
     href: "https://chatgpt.com/g/g-6a09bab5746c819183713ef3cf9d1f87-digiscott-career-advocate",
