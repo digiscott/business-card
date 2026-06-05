@@ -125,7 +125,7 @@ export const profile: Profile = {
   linkedInUrl: "https://www.linkedin.com/in/scott-whitlock-a73953a/",
   githubUrl: "https://github.com/digiscott",
   careerSiteRepositoryUrl: "https://github.com/digiscott/business-card",
-  resumeUrl: "/resume/Scott_Whitlock_Resume_Updated.pdf",
+  resumeUrl: "/resume/Scott_Whitlock_Resume_06-2026.pdf",
   careerAdvocateUrl: "https://chatgpt.com/g/g-6a09bab5746c819183713ef3cf9d1f87-digiscott-career-advocate",
   emailHref: "mailto:REPLACE_WITH_EMAIL",
   phoneHref: "tel:REPLACE_WITH_PHONE",
@@ -185,7 +185,7 @@ export const profile: Profile = {
     },
     {
       label: "Resume",
-      href: "/resume/Scott_Whitlock_Resume_Updated.pdf",
+      href: "/resume/Scott_Whitlock_Resume_06-2026.pdf",
       description: "Formal resume for application review.",
     },
     {

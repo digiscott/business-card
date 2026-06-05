@@ -39,7 +39,7 @@ describe("profile content", () => {
     expect(profile.githubUrl).toBe("https://github.com/digiscott");
     expect(profile.careerSiteRepositoryUrl).toBe("https://github.com/digiscott/business-card");
     expect(profile.resumeUrl).toMatch(/\.pdf$/);
-    expect(profile.resumeUrl).toBe("/resume/Scott_Whitlock_Resume_Updated.pdf");
+    expect(profile.resumeUrl).toBe("/resume/Scott_Whitlock_Resume_06-2026.pdf");
     expect(profile.careerAdvocateUrl).toBe(
       "https://chatgpt.com/g/g-6a09bab5746c819183713ef3cf9d1f87-digiscott-career-advocate",
     );
